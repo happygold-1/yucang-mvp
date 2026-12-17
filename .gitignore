@@ -1,0 +1,13 @@
+# 本机生成的数据不入库
+viewer/data.js
+workspace-template/profile/
+workspace-template/samples/*
+!workspace-template/samples/.gitkeep
+diagnosis/
+exports/
+confirm.json
+dist/
+
+# Python
+__pycache__/
+*.pyc

@@ -1,0 +1,410 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light">
+  <title>文风档案 · 示例档案</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="shell">
+    <header class="topbar">
+      <a class="brand" href="#" aria-label="文风档案">
+        <span class="brand-mark" aria-hidden="true">文</span>
+        <span class="brand-text">
+          文风档案
+          <span class="brand-sub">PERSONAL LANGUAGE ASSET</span>
+        </span>
+      </a>
+      <div class="topbar-actions">
+        <div class="mode-switch" id="mode-switch" role="tablist" aria-label="档案模式">
+          <a class="mode-option" href="#demo" data-mode="demo">示例档案</a>
+          <a class="mode-option" href="#personal" data-mode="personal">个人档案</a>
+        </div>
+        <button class="export-btn" id="export-confirm" type="button" disabled>
+          导出修订<span class="export-count" id="export-count">0</span>
+        </button>
+        <div class="local-badge"><span class="local-dot" aria-hidden="true"></span><span id="mode-badge-text">示例档案 · 虚构数据</span></div>
+      </div>
+    </header>
+
+    <nav class="view-tabs" role="tablist" aria-label="页面">
+      <a class="view-tab" id="tab-archive" href="#demo" role="tab" aria-selected="true">文风档案</a>
+      <a class="view-tab" id="tab-diagnosis" href="#diagnosis" role="tab" aria-selected="false">训练诊断</a>
+      <a class="view-tab" id="tab-questions" href="#questions" role="tab" aria-selected="false">题库</a>
+    </nav>
+
+    <div class="demo-guide" id="demo-guide" role="note">
+      <span class="guide-label">导览</span>
+      <span>先看资产仪表</span><span class="guide-arrow">→</span>
+      <span>再看三项特征与同题对照</span><span class="guide-arrow">→</span>
+      <span>最后看成稿卡</span>
+      <span class="guide-truth" id="guide-truth">示例数据：三项 P0 由虚构语料实时计算 · 真实档案由本地脚本生成</span>
+    </div>
+
+    <div class="data-error" id="data-error" role="alert" hidden>
+      <strong>档案数据没有加载</strong>
+      <span id="data-error-text">请确认 data.js 与本页在同一目录；下方临时建档仍可使用。</span>
+    </div>
+
+    <main class="view view-archive" id="archive-view">
+      <section class="dashboard" aria-labelledby="cover-title">
+        <div class="dash-head">
+          <div class="dash-copy">
+            <p class="eyebrow">STYLE DOSSIER / <span id="build-date">—</span> / <span id="profile-version">v1</span></p>
+            <h1 id="cover-title">你的文风，<br><span class="accent">有据可查。</span></h1>
+            <p class="dash-line" id="dash-line">把文字变成可回指的文风档案：先建档，再训练，最后成稿。</p>
+          </div>
+          <div class="dash-actions">
+            <a class="dash-action is-primary" href="#features">看三项特征</a>
+            <a class="dash-action" href="#builder">用我的文字建档</a>
+            <a class="dash-action" href="#compare">同题两稿对照</a>
+            <a class="dash-action" id="dash-process" href="#" target="_blank" rel="noopener" hidden>打开过程卡 ↗</a>
+          </div>
+        </div>
+
+        <dl class="dash-stats" aria-label="资产仪表">
+          <div class="dash-stat is-lead">
+            <dt>收录</dt>
+            <dd><span id="dash-docs">—</span><small>篇</small></dd>
+          </div>
+          <div class="dash-stat">
+            <dt>总字数</dt>
+            <dd><span id="dash-chars">—</span><small>字</small></dd>
+          </div>
+          <div class="dash-stat">
+            <dt>已确认</dt>
+            <dd><span id="dash-confirmed">—</span><small>/ 3</small></dd>
+          </div>
+          <div class="dash-stat">
+            <dt>档案版本</dt>
+            <dd class="dash-text"><span id="dash-version">—</span></dd>
+          </div>
+          <div class="dash-stat">
+            <dt>最近更新</dt>
+            <dd class="dash-text"><span id="dash-updated">—</span></dd>
+          </div>
+          <div class="dash-stat">
+            <dt>最近训练</dt>
+            <dd class="dash-text"><span id="dash-training">—</span></dd>
+          </div>
+        </dl>
+
+        <p class="dash-idea" id="dash-idea"><strong>思想资产</strong> 由本地脚本从你的文章里提炼，只在本机保存，不参与文风统计。</p>
+
+        <ol class="quick-steps" aria-label="三步用法">
+          <li>
+            <span class="quick-index">01</span>
+            <strong>建档</strong>
+            <span class="quick-desc">放进 5 篇以上本人原创自然写作，三项特征逐条挂证据。</span>
+          </li>
+          <li>
+            <span class="quick-index">02</span>
+            <strong>训练</strong>
+            <span class="quick-desc">每周一题，五项诊断 + 辩证六问，不设总分。</span>
+          </li>
+          <li>
+            <span class="quick-index">03</span>
+            <strong>成稿</strong>
+            <span class="quick-desc">逐段定核心句，按档案改写，导出可回指的过程卡。</span>
+          </li>
+        </ol>
+      </section>
+
+      <section class="demo-path" aria-labelledby="demo-path-title">
+        <div class="section-head">
+          <div>
+            <p class="eyebrow">ACCEPTANCE PATH / 验收路线</p>
+            <h2 id="demo-path-title">从一篇文字，到一张过程卡</h2>
+          </div>
+          <p class="section-note" id="path-note">语料数字来自你的真实档案；训练记录、同题对照与过程卡为示例，用于演示闭环。</p>
+        </div>
+        <ol class="path-list">
+          <li class="path-step">
+            <span class="path-index">01</span>
+            <h3>建档</h3>
+            <p><strong id="path-docs">7</strong> 篇文字进入档案，三项特征逐条挂证据。</p>
+            <a href="#builder">用我的文字试一次 →</a>
+          </li>
+          <li class="path-step">
+            <span class="path-index">02</span>
+            <h3>训练诊断</h3>
+            <p><strong id="path-diags">7</strong> 次记录，五项 + 六问，不设总分。</p>
+            <a href="#diagnosis">打开训练诊断 →</a>
+          </li>
+          <li class="path-step">
+            <span class="path-index">03</span>
+            <h3>同题改写</h3>
+            <p><strong id="path-traces">3</strong> 处高亮回指原句，模板稿与资产稿同屏。</p>
+            <a href="#compare">看同题两稿 →</a>
+          </li>
+          <li class="path-step">
+            <span class="path-index">04</span>
+            <h3>成稿过程卡</h3>
+            <p><strong id="path-cards">3</strong> 份过程卡，标出原创 / 改写 / AI 起稿。</p>
+            <a id="path-card-link" href="#" target="_blank" rel="noopener">打开最近过程卡 →</a>
+          </li>
+        </ol>
+      </section>
+
+      <section class="features" id="features" aria-labelledby="features-title">
+        <div class="section-head">
+          <div>
+            <p class="eyebrow">SIGNATURE FEATURES</p>
+            <h2 id="features-title">三项 P0 特征</h2>
+          </div>
+          <p class="section-note">证据均为原文精确子串。点击证据在原卡片内展开上下文，命中的句子会高亮。</p>
+        </div>
+        <div class="feature-list" id="feature-list"></div>
+        <p class="stability-legend">
+          稳定度按跨篇变异系数 CV 判定：<strong>CV &lt; 0.30 高</strong> ·
+          <strong>0.30–0.60 中</strong> · <strong>&gt; 0.60 低</strong>。
+        </p>
+      </section>
+
+      <section class="compare" id="compare" aria-labelledby="compare-title">
+        <div class="section-head">
+          <div>
+            <p class="eyebrow">SAME QUESTION / 同题两稿</p>
+            <h2 id="compare-title">同一道题，两种写法</h2>
+          </div>
+          <p class="section-note">左稿是通用模板，右稿逐段标出“你的原句 / 你改写 / AI 起稿”；3 处高亮可回指示例语料。</p>
+        </div>
+        <div class="compare-question">
+          <span class="compare-q-id" id="compare-q-id">Q03</span>
+          <strong id="compare-q-topic">校园快递取件与排队</strong>
+          <span class="compare-q-meta" id="compare-q-meta">短评 · 难度低 · 原创 · 校园观察</span>
+        </div>
+        <div class="compare-grid" id="compare-grid"></div>
+        <div class="trace-index" id="trace-index" aria-label="证据索引"></div>
+        <p class="compare-readout" id="compare-readout" aria-live="polite">点右稿高亮或下方索引，查看它们在示例语料里的位置。</p>
+        <p class="compare-note">右稿为演示数据：3 处高亮依次对应虚构示例语料《快递站的午后》的 char_offset 0 / 147 / 325。</p>
+        <aside class="usage-boundary" aria-label="使用边界">
+          <p class="usage-title">使用边界 · 工具不替你做决定</p>
+          <ul class="usage-list">
+            <li><strong>AI 可以做</strong>列提纲、挑逻辑漏洞、指出空话、给修改方向。</li>
+            <li><strong>AI 不可以</strong>整段代写，或替你编观点、事实与数据。</li>
+            <li><strong>采用建议后</strong>改写幅度 ≥ 25%，并在过程卡标注“原创 / 我改写 / AI 起稿”；观点仍由本人负责。</li>
+          </ul>
+        </aside>
+      </section>
+
+      <section class="builder" id="builder" aria-labelledby="builder-title">
+        <div class="section-head">
+          <div>
+            <p class="eyebrow">LOCAL BUILDER / 网页内建档</p>
+            <h2 id="builder-title">用我的文字生成临时档案</h2>
+          </div>
+          <p class="section-note">2–5 篇、每篇 300 字以上；只放本人原创自然写作，AI 稿与润色稿不计入；纯前端计算，不上传、不联网。</p>
+        </div>
+        <div class="builder-layout">
+          <div class="builder-inputs">
+            <div class="builder-doc-list" id="builder-doc-list"></div>
+            <div class="builder-toolbar">
+              <button class="builder-btn" id="builder-add" type="button">＋ 添加一篇</button>
+              <button class="builder-btn" id="builder-fill" type="button">填入 3 篇示例</button>
+              <span class="builder-count" id="builder-count">2 篇</span>
+            </div>
+            <p class="builder-hint" id="builder-hint">至少 2 篇、每篇 300 字以上，才能计算跨篇稳定度；不足 5 篇只给临时参考。</p>
+            <div class="builder-toolbar builder-run-row">
+              <button class="builder-run" id="builder-run" type="button">生成临时档案</button>
+              <button class="builder-export" id="builder-export" type="button" disabled>导出 profile.json</button>
+              <span class="builder-local">临时档案，仅存在你本机</span>
+            </div>
+          </div>
+          <div class="builder-result" id="builder-result" hidden aria-live="polite"></div>
+        </div>
+      </section>
+
+      <section class="try" aria-labelledby="try-title">
+        <div class="section-head">
+          <div>
+            <p class="eyebrow">TRY ONE / 单篇快照</p>
+            <h2 id="try-title">先试一段文字</h2>
+          </div>
+          <p class="section-note">这是单篇快照；要看跨篇稳定度，用上面的“用我的文字生成临时档案”。</p>
+        </div>
+        <div class="try-layout">
+          <div class="try-input-wrap">
+            <textarea id="try-text" class="try-text" rows="8" placeholder="把一段你自己的中文写作粘贴到这里，300 字以上就能看到三项特征的单篇快照。"></textarea>
+            <div class="try-toolbar">
+              <span class="try-count" id="try-count">0 字</span>
+              <span class="try-privacy">本地计算，文字不会离开你的浏览器</span>
+              <button class="try-sample" id="try-sample" type="button">填入一段 400 字示例</button>
+              <button class="try-run" id="try-run" type="button">看看我的三项特征</button>
+            </div>
+            <p class="try-warning" id="try-warning" hidden>样本太少，先写 300 字以上。</p>
+          </div>
+          <div class="try-results" id="try-results" hidden aria-live="polite">
+            <div class="try-cards" id="try-cards"></div>
+            <div class="try-evidence">
+              <h3>从这段文字里挑出的 3 条证据</h3>
+              <ul class="try-evidence-list" id="try-evidence-list"></ul>
+            </div>
+            <p class="try-snapshot-note">这只是单篇快照，不是你的档案——档案需要 5 篇以上。</p>
+          </div>
+        </div>
+      </section>
+
+      <section class="unlock" aria-labelledby="unlock-title">
+        <div class="section-head">
+          <div>
+            <p class="eyebrow">UNLOCK PROGRESS</p>
+            <h2 id="unlock-title">档案解锁进度</h2>
+          </div>
+          <p class="section-note" id="unlock-note">—</p>
+        </div>
+
+        <div class="unlock-summary">
+          <div class="unlock-count"><strong id="unlock-count">—</strong><span>/ 8 维</span></div>
+          <div class="unlock-meter" id="unlock-meter" aria-hidden="true"></div>
+        </div>
+
+        <ul class="dimension-list" id="dimension-list" aria-label="八维解锁状态"></ul>
+      </section>
+
+      <section class="recent-drafts" aria-labelledby="recent-title">
+        <div class="section-head">
+          <div>
+            <p class="eyebrow">RECENT DRAFTS / 成稿</p>
+            <h2 id="recent-title">最近成稿</h2>
+          </div>
+          <p class="section-note" id="drafts-note">以下为示例过程卡，用于展示逐段来源标注；真实成稿生成后会出现在这里。</p>
+        </div>
+        <div class="draft-list" id="draft-list"></div>
+        <p class="draft-empty" id="draft-empty" hidden>还没有过程卡。生成后会出现在这里。</p>
+      </section>
+    </main>
+
+    <main class="view view-diagnosis" id="diagnosis-view" hidden>
+      <section class="diag-hero">
+        <p class="eyebrow">TRAINING LOG / 训练诊断</p>
+        <h1 class="diag-title">练一次，<span class="accent">改一处。</span></h1>
+        <p class="lede">
+          五项诊断加辩证六问，段落级点评，句子级可展开。
+          <strong>不设总分、不排名</strong>，只记录下一次该补哪里。
+        </p>
+        <div class="cover-tags" aria-label="诊断说明">
+          <span class="mode-tag" id="mode-tag">训练记录 · 示例数据</span>
+          <span>证据回指原文</span>
+          <span>五项 + 六问</span>
+        </div>
+      </section>
+
+      <section class="diag-growth" id="diag-growth" hidden aria-labelledby="diag-growth-title">
+        <div class="section-head">
+          <div>
+            <p class="eyebrow">SIX QUESTIONS / 最近训练</p>
+            <h2 id="diag-growth-title">六问通过数</h2>
+          </div>
+          <p class="section-note" id="diag-growth-note">—</p>
+        </div>
+        <div class="diag-bars" id="diag-bars" aria-label="最近训练的六问通过数"></div>
+      </section>
+
+      <section class="diag-section" aria-labelledby="diag-list-title">
+        <div class="section-head">
+          <div>
+            <p class="eyebrow">RECORDS / 训练记录</p>
+            <h2 id="diag-list-title">按时间倒序</h2>
+          </div>
+          <p class="section-note">点开一条记录，查看五项诊断与六问结果。证据均为原文精确子串。</p>
+        </div>
+
+        <div class="diag-layout" id="diag-layout" hidden>
+          <ul class="diag-list" id="diag-list" aria-label="训练记录列表"></ul>
+          <div class="diag-detail" id="diag-detail"></div>
+        </div>
+
+        <div class="diag-empty" id="diag-empty" hidden>
+          <p class="diag-empty-title" id="diag-empty-title">还没有训练记录</p>
+          <p id="diag-empty-text">完成第一次训练后出现在这里。</p>
+        </div>
+      </section>
+    </main>
+
+    <main class="view view-questions" id="questions-view" hidden>
+      <section class="questions-hero">
+        <p class="eyebrow">QUESTION BANK / 训练题库</p>
+        <h1 class="diag-title">先选一题，<span class="accent">再动笔。</span></h1>
+        <p class="lede">
+          12 道校园题，按文体筛选、按难度排列。
+          <strong>每周更新，按你的弱项推荐</strong>；点开可看背景、三个角度与逻辑坑。
+        </p>
+      </section>
+
+      <section class="questions-section" aria-labelledby="questions-title">
+        <div class="section-head">
+          <div>
+            <p class="eyebrow">12 QUESTIONS / 只读题库</p>
+            <h2 id="questions-title">按文体与难度</h2>
+          </div>
+          <p class="section-note" id="questions-note">—</p>
+        </div>
+        <div class="question-filters" id="question-filters" role="group" aria-label="按文体筛选">
+          <button class="question-filter is-active" type="button" data-genre="all">全部</button>
+          <button class="question-filter" type="button" data-genre="短评">短评</button>
+          <button class="question-filter" type="button" data-genre="演讲稿">演讲稿</button>
+          <button class="question-filter" type="button" data-genre="课程论文">课程论文</button>
+        </div>
+        <div class="question-list" id="question-list"></div>
+        <p class="question-empty" id="question-empty" hidden>题库暂时为空。</p>
+      </section>
+    </main>
+
+    <footer class="footer">
+      <span>静态公开版 · 虚构示例</span>
+      <span id="footer-check">—</span>
+      <span>无后端 · 不上传</span>
+    </footer>
+  </div>
+
+  <button class="explain-fab" id="explain-fab" aria-expanded="false" aria-controls="explain-panel">
+    档案说明
+  </button>
+
+  <aside class="explain-panel" id="explain-panel" hidden aria-label="档案说明">
+    <div class="explain-head">
+      <span>档案说明</span>
+      <button class="explain-close" id="explain-close" aria-label="关闭档案说明">×</button>
+    </div>
+    <p>本页为静态公开版，示例语料全部虚构；真实语料、档案与确认记录只在本地生成，不上传、不联网。</p>
+    <p>每条特征都挂了原文证据句；点击证据可展开上下文并高亮命中的句子，回指原文。</p>
+    <p>“像我 / 不像我”只保存在本机浏览器 localStorage，用于你的个人校准。</p>
+    <p class="explain-meta" id="explain-meta"></p>
+  </aside>
+
+  <script src="diagnosis.js"></script>
+  <script src="process-cards.js"></script>
+  <script src="questions-demo.js"></script>
+  <script src="app.js"></script>
+  <script>
+    (function () {
+      var hash = window.location.hash.replace(/^#/, "");
+      var parts = hash.split("-");
+      var mode = parts.indexOf("personal") !== -1 ? "personal" : "demo";
+      var view = parts.indexOf("diagnosis") !== -1
+        ? "diagnosis"
+        : (parts.indexOf("questions") !== -1 ? "questions" : "archive");
+      window.YUCANG_MODE = mode;
+      window.YUCANG_VIEW = view;
+      if (view === "diagnosis") document.body.classList.add("view-diagnosis");
+
+      var dataScript = document.createElement("script");
+      dataScript.src = mode === "personal" ? "data.js" : "data-demo.js";
+      dataScript.onload = function () {
+        if (window.YUCANG_START) window.YUCANG_START();
+      };
+      dataScript.onerror = function () {
+        if (window.YUCANG_START) window.YUCANG_START();
+      };
+      document.body.appendChild(dataScript);
+
+      window.addEventListener("hashchange", function () {
+        window.location.reload();
+      });
+    })();
+  </script>
+</body>
+</html>
