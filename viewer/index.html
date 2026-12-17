@@ -25,7 +25,6 @@
         <button class="export-btn" id="export-confirm" type="button" disabled>
           导出修订<span class="export-count" id="export-count">0</span>
         </button>
-        <div class="local-badge"><span class="local-dot" aria-hidden="true"></span><span id="mode-badge-text">示例档案 · 虚构数据</span></div>
       </div>
     </header>
 
@@ -35,81 +34,55 @@
       <a class="view-tab" id="tab-questions" href="#questions" role="tab" aria-selected="false">题库</a>
     </nav>
 
-    <div class="demo-guide" id="demo-guide" role="note">
-      <span class="guide-label">导览</span>
-      <span>先看资产仪表</span><span class="guide-arrow">→</span>
-      <span>再看三项特征与同题对照</span><span class="guide-arrow">→</span>
-      <span>最后看成稿卡</span>
-      <span class="guide-truth" id="guide-truth">示例数据：三项 P0 由虚构语料实时计算 · 真实档案由本地脚本生成</span>
-    </div>
-
     <div class="data-error" id="data-error" role="alert" hidden>
       <strong>档案数据没有加载</strong>
-      <span id="data-error-text">请确认 data.js 与本页在同一目录；下方临时建档仍可使用。</span>
+      <span id="data-error-text">请确认 data-demo.js 或 data.js 与本页在同一目录；下方临时建档仍可使用。</span>
     </div>
 
     <main class="view view-archive" id="archive-view">
-      <section class="dashboard" aria-labelledby="cover-title">
-        <div class="dash-head">
-          <div class="dash-copy">
-            <p class="eyebrow">STYLE DOSSIER / <span id="build-date">—</span> / <span id="profile-version">v1</span></p>
-            <h1 id="cover-title">你的文风，<br><span class="accent">有据可查。</span></h1>
-            <p class="dash-line" id="dash-line">把文字变成可回指的文风档案：先建档，再训练，最后成稿。</p>
+      <section class="masthead" aria-labelledby="cover-title">
+        <p class="mast-kicker">Style Dossier</p>
+        <h1 class="mast-title" id="cover-title">你的文字，<br>已经有了一份档案。</h1>
+        <p class="mast-stats">
+          <span><strong id="stat-docs">—</strong> 篇</span>
+          <span class="mast-dot" aria-hidden="true">·</span>
+          <span><strong id="stat-chars">—</strong> 字</span>
+          <span class="mast-dot" aria-hidden="true">·</span>
+          <span><strong id="stat-sentences">—</strong> 句</span>
+          <span class="mast-dot" aria-hidden="true">·</span>
+          <span id="stat-version">v1</span>
+          <span class="mast-dot" aria-hidden="true">·</span>
+          <span>已确认 <span id="stat-confirmed">—</span> / 3</span>
+        </p>
+
+        <figure class="mast-portrait">
+          <div class="mast-frame">
+            <div class="mast-mat">
+              <img src="assets/portrait-a.jpg" width="1680" height="2080" alt="按思想画像生成的虚构学生肖像：笔尖悬在纸上">
+            </div>
           </div>
-          <div class="dash-actions">
-            <a class="dash-action is-primary" href="#features">看三项特征</a>
-            <a class="dash-action" href="#builder">用我的文字建档</a>
-            <a class="dash-action" href="#compare">同题两稿对照</a>
-            <a class="dash-action" id="dash-process" href="#" target="_blank" rel="noopener" hidden>打开过程卡 ↗</a>
-          </div>
+        </figure>
+
+        <div class="mast-verdict">
+          <p class="mast-verdict-label">思想画像</p>
+          <p class="mast-verdict-text" id="mast-verdict">—</p>
         </div>
 
-        <dl class="dash-stats" aria-label="资产仪表">
-          <div class="dash-stat is-lead">
-            <dt>收录</dt>
-            <dd><span id="dash-docs">—</span><small>篇</small></dd>
-          </div>
-          <div class="dash-stat">
-            <dt>总字数</dt>
-            <dd><span id="dash-chars">—</span><small>字</small></dd>
-          </div>
-          <div class="dash-stat">
-            <dt>已确认</dt>
-            <dd><span id="dash-confirmed">—</span><small>/ 3</small></dd>
-          </div>
-          <div class="dash-stat">
-            <dt>档案版本</dt>
-            <dd class="dash-text"><span id="dash-version">—</span></dd>
-          </div>
-          <div class="dash-stat">
-            <dt>最近更新</dt>
-            <dd class="dash-text"><span id="dash-updated">—</span></dd>
-          </div>
-          <div class="dash-stat">
-            <dt>最近训练</dt>
-            <dd class="dash-text"><span id="dash-training">—</span></dd>
-          </div>
-        </dl>
+        <div class="mast-body">
+          <h2 class="mast-subhead">语言附录</h2>
+          <ul class="metric-ledger" id="metric-ledger"></ul>
 
-        <p class="dash-idea" id="dash-idea"><strong>思想资产</strong> 由本地脚本从你的文章里提炼，只在本机保存，不参与文风统计。</p>
-
-        <ol class="quick-steps" aria-label="三步用法">
-          <li>
-            <span class="quick-index">01</span>
-            <strong>建档</strong>
-            <span class="quick-desc">放进 5 篇以上本人原创自然写作，三项特征逐条挂证据。</span>
-          </li>
-          <li>
-            <span class="quick-index">02</span>
-            <strong>训练</strong>
-            <span class="quick-desc">每周一题，五项诊断 + 辩证六问，不设总分。</span>
-          </li>
-          <li>
-            <span class="quick-index">03</span>
-            <strong>成稿</strong>
-            <span class="quick-desc">逐段定核心句，按档案改写，导出可回指的过程卡。</span>
-          </li>
-        </ol>
+          <div class="mast-actions">
+            <a class="mast-repo" href="repo.html" target="_blank" rel="noopener">
+              打开我的文字仓库<span class="mast-repo-arrow" aria-hidden="true">↗</span>
+            </a>
+            <a class="mast-quiet" href="#features">三项特征</a>
+            <a class="mast-quiet" href="#diagnosis">训练诊断</a>
+            <a class="mast-quiet" href="#questions">题库</a>
+            <a class="mast-quiet" href="#try">快速体验</a>
+            <a class="mast-quiet" id="dash-process" href="#" target="_blank" rel="noopener" hidden>最近过程卡 ↗</a>
+          </div>
+        </div>
       </section>
 
       <section class="demo-path" aria-labelledby="demo-path-title">
@@ -161,6 +134,10 @@
           稳定度按跨篇变异系数 CV 判定：<strong>CV &lt; 0.30 高</strong> ·
           <strong>0.30–0.60 中</strong> · <strong>&gt; 0.60 低</strong>。
         </p>
+        <aside class="style-dossier" aria-label="风格摘要">
+          <p class="style-dossier-label">风格摘要 · 供 AI 引用</p>
+          <p class="style-dossier-text" id="style-dossier">—</p>
+        </aside>
       </section>
 
       <section class="compare" id="compare" aria-labelledby="compare-title">
@@ -217,7 +194,7 @@
         </div>
       </section>
 
-      <section class="try" aria-labelledby="try-title">
+      <section class="try" id="try" aria-labelledby="try-title">
         <div class="section-head">
           <div>
             <p class="eyebrow">TRY ONE / 单篇快照</p>
@@ -354,7 +331,7 @@
     </main>
 
     <footer class="footer">
-      <span>静态公开版 · 虚构示例</span>
+      <span>静态公开版 · 已脱敏</span>
       <span id="footer-check">—</span>
       <span>无后端 · 不上传</span>
     </footer>
@@ -383,7 +360,7 @@
     (function () {
       var hash = window.location.hash.replace(/^#/, "");
       var parts = hash.split("-");
-      var mode = parts.indexOf("personal") !== -1 ? "personal" : "demo";
+      var mode = parts.indexOf("demo") !== -1 ? "demo" : "personal";
       var view = parts.indexOf("diagnosis") !== -1
         ? "diagnosis"
         : (parts.indexOf("questions") !== -1 ? "questions" : "archive");
@@ -391,15 +368,24 @@
       window.YUCANG_VIEW = view;
       if (view === "diagnosis") document.body.classList.add("view-diagnosis");
 
-      var dataScript = document.createElement("script");
-      dataScript.src = mode === "personal" ? "data.js" : "data-demo.js";
-      dataScript.onload = function () {
-        if (window.YUCANG_START) window.YUCANG_START();
-      };
-      dataScript.onerror = function () {
-        if (window.YUCANG_START) window.YUCANG_START();
-      };
-      document.body.appendChild(dataScript);
+      var fallingBack = false;
+      function loadData(src) {
+        var dataScript = document.createElement("script");
+        dataScript.src = src;
+        dataScript.onload = function () {
+          if (window.YUCANG_START) window.YUCANG_START();
+        };
+        dataScript.onerror = function () {
+          if (!fallingBack && src !== "data-demo.js") {
+            fallingBack = true;
+            loadData("data-demo.js");
+            return;
+          }
+          if (window.YUCANG_START) window.YUCANG_START();
+        };
+        document.body.appendChild(dataScript);
+      }
+      loadData(mode === "personal" ? "data.js" : "data-demo.js");
 
       window.addEventListener("hashchange", function () {
         window.location.reload();

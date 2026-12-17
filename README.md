@@ -14,12 +14,13 @@
 
 ```text
 .
-├─ tools/                        # 五个命令行脚本（Python 标准库）
+├─ tools/                        # 六个命令行脚本（Python 标准库）
 │  ├─ build_profile.py           # 扫描、计算、证据抽取与校验、生成档案
 │  ├─ apply_confirm.py           # 合并 confirm.json、降权、版本递增、历史快照
 │  ├─ check_diagnosis.py         # 校验诊断证据，生成查看器诊断数据
 │  ├─ check_draft.py             # 成稿漂移检查，输出 JSON 与文本
-│  └─ build_process_card.py      # 生成 A4 过程卡、索引与查看器数据
+│  ├─ build_process_card.py      # 生成 A4 过程卡、索引与查看器数据
+│  └─ build_repo.py              # 打包仓库浏览页数据（--demo 用虚构示例）
 ├─ skill/                        # Trae Skill 本体
 │  ├─ SKILL.md                   # 触发条件与完整流程
 │  ├─ INSTALL.md                 # 安装与卸载
@@ -32,7 +33,11 @@
 │  ├─ samples/                   # 7 篇虚构短文
 │  └─ profile/                   # 由示例语料生成的示例档案
 ├─ viewer/                       # 离线单页查看器
-│  ├─ index.html  styles.css  app.js
+│  ├─ index.html  styles.css  app.js        # 档案首页（思想画像 + 肖像 + 三项特征）
+│  ├─ repo.html  repo.css  repo.js          # 文字仓库浏览页
+│  ├─ repo-data.js               # 仓库页数据（虚构示例，build_repo.py --demo 生成）
+│  ├─ portrait-candidates.html   # 肖像候选页（虚构肖像）
+│  ├─ assets/portrait-a/b/c.jpg  # 虚构肖像，非真实人物
 │  ├─ data-demo.js               # 虚构示例数据（入库）
 │  ├─ questions-demo.js          # 12 道示例题库
 │  ├─ diagnosis.js               # 空数据占位，本地运行脚本后覆盖
@@ -88,9 +93,31 @@ python tools/build_profile.py --input "<你的语料目录>" --dry-run
 
 直接双击 `viewer/index.html`，或在本机起一个静态服务器。
 
-- 默认打开**示例档案**（`viewer/data-demo.js`，虚构数据）。
-- 点右上角「个人档案」才加载 `viewer/data.js`，该文件由你在本地生成。
+- 仓库不带 `viewer/data.js`：页面加载不到它时会自动回退到虚构示例 `viewer/data-demo.js`，公开环境下也能正常渲染。
+- 在本机运行 `build_profile.py` 生成 `viewer/data.js` 后，点右上角「个人档案」即可查看自己的档案。
 - 无需服务器，支持 `file://` 离线打开；数据由构建脚本内嵌到 `data*.js`，页面不发起 `fetch`，不会遇到本地跨域问题。
+
+---
+
+## 展示页
+
+仓库里的静态页面都在 `viewer/`，只依赖虚构示例数据：
+
+| 页面 | 内容 | 数据来源 |
+|---|---|---|
+| `viewer/index.html` | 档案首页：思想画像、虚构肖像、三项 P0 特征、同题两稿、训练诊断、题库、网页内临时建档 | `data-demo.js`（缺失 `data.js` 时自动回退） |
+| `viewer/repo.html` | 文字仓库浏览页：文件树与只读预览 | `repo-data.js`（`build_repo.py --demo` 生成） |
+| `viewer/portrait-candidates.html` | 三张虚构肖像候选与说明 | `assets/portrait-a/b/c.jpg` |
+
+- 三张肖像均为虚构插画，不对应真实人物；页面文案保留「虚构肖像」说明。
+- 首页默认展示示例档案；个人档案需要你在本地用 `tools/build_profile.py` 生成 `viewer/data.js` 后才会出现，该文件不入库。
+- 重新生成仓库页的虚构数据：
+
+```bash
+python tools/build_repo.py --demo
+```
+
+不带 `--demo` 时会扫描本机真实工作区（`workspace-template/`、`diagnosis/`、`exports/`），产物只在本机使用，不要提交。
 
 ### 4. 确认回写
 

@@ -465,26 +465,152 @@
   /* ------------------------------------------------------------ dashboard */
 
   function renderDashboard() {
+    var meta = DATA.meta || {};
     var totals = DATA.totals;
-    var date = formatDate(DATA.meta.updated_at || DATA.meta.generated_at);
-    var version = DATA.meta.profile_version_label || "v1";
+    var version = meta.profile_version_label || "v1";
     var confirmed = DATA.dimensions.filter(function (dimension) {
       return dimension.status === "confirmed";
     }).length;
-    var records = diagnosisRecords();
 
-    setText("dash-docs", numberFormat.format(totals.documents));
-    setText("dash-chars", numberFormat.format(totals.cjk_chars));
-    setText("dash-confirmed", String(confirmed));
-    setText("dash-version", version);
-    setText("dash-updated", date);
-    setText("dash-training", records.length ? formatDate(records[0].date) : "暂无");
-    setText(
-      "dash-line",
-      "把 " + totals.documents + " 篇本人写作变成可回指的文风档案：先建档，再训练，最后成稿。"
-    );
-    setText("build-date", date);
-    setText("profile-version", version);
+    setText("stat-docs", String(totals.documents));
+    setText("stat-chars", numberFormat.format(totals.cjk_chars));
+    setText("stat-sentences", numberFormat.format(totals.sentences));
+    setText("stat-version", version);
+    setText("stat-confirmed", String(confirmed));
+
+    renderMetricLedger();
+    renderThoughts();
+    setText("style-dossier", styleDossier());
+  }
+
+  function renderMetricLedger() {
+    var list = $("#metric-ledger");
+    if (!list) return;
+    list.textContent = "";
+
+    DATA.dimensions.forEach(function (dimension) {
+      var primary = dimension.primary || {};
+      var item = el("li");
+
+      item.appendChild(el("span", "m-name", dimension.name));
+
+      var value = el("span", "m-value");
+      value.appendChild(document.createTextNode(primary.display || "—"));
+      var unit = primary.unit || "";
+      value.appendChild(el("small", /^[%％]/.test(unit) ? "is-tight" : "", unit));
+      item.appendChild(value);
+
+      var stability = el("span", "m-stab level-" + levelClass(primary.level));
+      stability.appendChild(document.createTextNode("稳定 " + (primary.level || "—")));
+      stability.appendChild(el(
+        "small",
+        "",
+        "CV " + (primary.cv === null || primary.cv === undefined ? "—" : Number(primary.cv).toFixed(3))
+      ));
+      item.appendChild(stability);
+
+      list.appendChild(item);
+    });
+  }
+
+  // 思想画像：五个反复出现、且有原文判断的议题。语言指标不参与人物定义。
+  // 思想画像：五个反复出现、且有原文判断的议题。语言指标不参与人物定义。
+  var THOUGHT_PORTRAIT = [
+    {
+      id: "rule",
+      title: "规则与默认做法",
+      line: "他把秩序寄望于一个能被看见的默认做法，而不是一次整顿。",
+      source: "《夜跑的人》"
+    },
+    {
+      id: "price",
+      title: "时间的价格",
+      line: "规则缺位时，时间会被标价；排队、代取、加钱买快，算的是同一笔账。",
+      source: "《快递站的午后》"
+    },
+    {
+      id: "information",
+      title: "信息的对称",
+      line: "选择太多时，决定往往不是被说服，而是被信息差推着走。",
+      source: "《社团招新的传单》"
+    },
+    {
+      id: "commons",
+      title: "公共资源的分配",
+      line: "资源够用时人才有余地讲风度；先补资源，再谈自觉。",
+      source: "《自习室的插座》《教学楼的空调》"
+    },
+    {
+      id: "procedure",
+      title: "流程与责任",
+      line: "投票如果只剩一个数字，讨论只是被往后推了一步。",
+      source: "《群聊里的投票》"
+    }
+  ];
+
+  window.YUCANG_THOUGHT_PORTRAIT = THOUGHT_PORTRAIT;
+
+  function renderThoughts() {
+    var box = document.getElementById("mast-verdict");
+    if (!box) return;
+    box.textContent = "";
+    THOUGHT_PORTRAIT.forEach(function (topic) {
+      var line = el("p", "", topic.line);
+      line.setAttribute("data-topic", topic.id);
+      line.title = topic.source;
+      box.appendChild(line);
+    });
+  }
+
+  function styleDossier() {
+    var dims = DATA.dimensions || [];
+    if (dims.length < 3) return "—";
+
+    var words = dims[0];
+    var structure = dims[1];
+    var rhythm = dims[2];
+    var wordsPrimary = words.primary || {};
+    var structurePrimary = structure.primary || {};
+    var rhythmPrimary = rhythm.primary || {};
+
+    function secondaryOf(dimension, keyword) {
+      var list = dimension.secondary || [];
+      for (var i = 0; i < list.length; i += 1) {
+        if ((list[i].label || "").indexOf(keyword) === 0) return list[i];
+      }
+      return null;
+    }
+
+    var written = secondaryOf(words, "书面虚词");
+    var comma = secondaryOf(rhythm, "逗号");
+
+    var coverage = DATA.unlock || {};
+    var shortNames = {
+      "用词层级与语体": "用词",
+      "词汇丰富度": "词汇",
+      "篇章衔接方式": "衔接",
+      "人称立场": "人称",
+      "情态与评价强度": "情态"
+    };
+    var locked = [];
+    (coverage.segments || []).forEach(function (segment) {
+      if (!segment.unlocked) locked.push(shortNames[segment.name] || segment.name);
+    });
+
+    var structureClause = structure.status === "rejected"
+      ? "长定语占 " + structurePrimary.display + "%，他判了「不太认同」——规则把绵长读成堆叠，却也点出他的惯性：修饰先行，主干后置。"
+      : "长定语占 " + structurePrimary.display + "%，这一项还没校准。";
+
+    var coverageClause = locked.length
+      ? "8 维里立住 " + (coverage.unlocked || 0) + " 项，" + locked.join("、") + "还空着。"
+      : "8 维已经全部立住。";
+
+    return "他靠口语连接词推进：每千字 " + wordsPrimary.display + " 次，书面虚词 " +
+      (written ? written.value.replace(/\.0$/, "") : "0") + " 次；平均 " +
+      rhythmPrimary.display + " 字一句、每百字 " + (comma ? comma.value : "—") +
+      " 个逗号，习惯把一个判断铺开讲透，而不是用短句砸节奏。" +
+      structureClause + coverageClause +
+      DATA.totals.documents + " 篇、" + numberFormat.format(DATA.totals.cjk_chars) + " 字够看方向，不够下结论。";
   }
 
   function renderDemoPath() {
@@ -518,6 +644,19 @@
     link.textContent = "打开最近过程卡 ↗";
     link.title = (card.title || "过程卡") + " · " + formatDate(card.date);
     link.hidden = false;
+  }
+
+  function setupMastLinks() {
+    document.querySelectorAll(".mast-quiet").forEach(function (link) {
+      var href = link.getAttribute("href") || "";
+      if (href.charAt(0) !== "#") return;
+      link.addEventListener("click", function (event) {
+        var target = document.getElementById(href.slice(1));
+        if (!target || target.hidden) return;
+        event.preventDefault();
+        target.scrollIntoView({ behavior: "smooth", block: "start" });
+      });
+    });
   }
 
   /* ------------------------------------------------------------ comparison */
@@ -1143,7 +1282,7 @@
 
   function formatDate(value) {
     if (!value) return "—";
-    var datePart = String(value).split(" ")[0];
+    var datePart = String(value).split(" ")[0].split("T")[0];
     var parts = datePart.split("-");
     if (parts.length !== 3) return datePart;
     return parts[0] + "." + parts[1] + "." + parts[2];
@@ -1710,7 +1849,6 @@
       link.classList.toggle("is-active", active);
       link.setAttribute("aria-selected", String(active));
     });
-    setText("mode-badge-text", mode === "demo" ? "示例档案 · 虚构数据" : "真实档案 · 已脱敏");
     setText("mode-tag", mode === "demo" ? "示例档案 · 虚构样例" : "训练记录 · 示例数据");
     setText(
       "path-note",
@@ -1728,8 +1866,6 @@
         ? "过程卡生成在 exports/ 后自动出现在这里，点击在新标签打开。每份卡逐段标来源；改写与 AI 起稿的差异不足 25% 时自动降级为 AI 起稿。"
         : "以下为示例过程卡，用于展示逐段来源标注；真实成稿生成后会出现在这里。"
     );
-    var idea = $("#dash-idea");
-    if (idea) idea.hidden = mode === "demo";
     if ((window.YUCANG_VIEW || "archive") === "archive") {
       document.title = (mode === "demo" ? "示例档案" : "真实档案") + " · 文风档案";
     }
@@ -2071,6 +2207,7 @@
     renderCompare();
     setupBuilder();
     setupDashboardProcess();
+    setupMastLinks();
     renderDemoPath();
 
     if (!DATA || !Array.isArray(DATA.dimensions)) {

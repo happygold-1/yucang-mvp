@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light">
+  <title>文字仓库 · 文风档案</title>
+  <link rel="stylesheet" href="repo.css">
+</head>
+<body>
+  <header class="repo-top">
+    <a class="repo-back" href="index.html">← 回到档案</a>
+    <div class="repo-id">
+      <span class="repo-mark" aria-hidden="true">仓</span>
+      <span class="repo-name"><span class="repo-owner">demo /</span> <strong>yucang-demo</strong></span>
+      <span class="repo-visibility">示例</span>
+    </div>
+    <p class="repo-tagline" id="repo-tagline">—</p>
+  </header>
+
+  <div class="repo-meta-bar">
+    <span class="repo-branch"><span class="branch-dot" aria-hidden="true"></span>main</span>
+    <span id="repo-stat-files">—</span>
+    <span id="repo-stat-chars">—</span>
+    <span id="repo-stat-version">—</span>
+    <span class="repo-local">只读 · 本地文件 · 不联网</span>
+  </div>
+
+  <div class="repo-shell">
+    <main class="repo-main">
+      <aside class="repo-side" aria-label="文件树">
+        <div class="side-head">
+          <span>FILES</span>
+          <button id="tree-toggle" type="button" aria-expanded="true">收起</button>
+        </div>
+        <ul class="repo-tree" id="repo-tree"></ul>
+      </aside>
+      <section class="repo-pane" id="repo-pane" aria-live="polite"></section>
+    </main>
+    <footer class="repo-foot">
+      <span>数据由 tools/build_repo.py 生成</span>
+      <span id="repo-generated">—</span>
+      <span>与 samples / profile / question-bank 同源 · 虚构示例</span>
+    </footer>
+  </div>
+
+  <script src="repo-data.js"></script>
+  <script src="repo.js"></script>
+</body>
+</html>
